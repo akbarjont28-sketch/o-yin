@@ -1,0 +1,391 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="MARS SPACE — dasturlash, robototexnika, ingliz tili va dizayn bo‘yicha amaliy ta’lim.">
+  <title>MARS SPACE — Kelajagingni yarat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#101426;--orange:#ff713d;--blue:#697cff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Manrope,system-ui,sans-serif;background:#f7f8fc;color:var(--ink)}
+    .gradient-text{background:linear-gradient(90deg,#ff713d,#ffb13d);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-grid{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px}
+    .soft-shadow{box-shadow:0 24px 70px rgba(9,15,35,.16)}
+    .lift{transition:transform .22s ease,box-shadow .22s ease}
+    .lift:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(20,27,50,.10)}
+    .orb{position:absolute;border-radius:999px;filter:blur(70px);pointer-events:none}
+    .modal-open{overflow:hidden}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#101426]/95 text-white backdrop-blur-xl">
+  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5">
+    <a href="#top" class="flex items-center gap-3 text-xl font-black tracking-tight" aria-label="MARS SPACE bosh sahifa">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600">M</span>
+      <span>MARS <span class="text-orange-400">SPACE</span></span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm font-bold text-slate-300 lg:flex" aria-label="Asosiy menyu">
+      <a class="hover:text-white" href="#courses">Kurslar</a>
+      <a class="hover:text-white" href="#method">Ta’lim usuli</a>
+      <a class="hover:text-white" href="#projects">Loyihalar</a>
+      <a class="hover:text-white" href="#faq">Savol-javob</a>
+    </nav>
+    <button onclick="openModal()" class="hidden rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold transition hover:bg-orange-400 sm:inline-flex">Sinov darsiga yozilish</button>
+    <button id="menuBtn" class="rounded-lg p-2 text-2xl lg:hidden" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+  <nav id="mobileMenu" class="hidden space-y-1 border-t border-white/10 px-5 py-4 text-sm font-semibold text-slate-200 lg:hidden" aria-label="Mobil menyu">
+    <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="#courses">Kurslar</a>
+    <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="#method">Ta’lim usuli</a>
+    <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="#projects">Loyihalar</a>
+    <a class="block rounded-lg px-3 py-2 hover:bg-white/10" href="#faq">Savol-javob</a>
+    <button onclick="openModal()" class="mt-2 w-full rounded-xl bg-orange-500 px-4 py-3 font-extrabold text-white">Sinov darsiga yozilish</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero-grid relative overflow-hidden bg-[#101426] pb-20 pt-32 text-white sm:pb-28 sm:pt-40">
+    <div class="orb -right-20 -top-24 h-96 w-96 bg-orange-500/25"></div>
+    <div class="orb -bottom-36 -left-20 h-96 w-96 bg-indigo-500/20"></div>
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_.95fr]">
+      <div>
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2 text-xs font-extrabold tracking-wider text-orange-200">
+          <span class="h-2 w-2 rounded-full bg-orange-400"></span> KELAJAK KO‘NIKMALARI MARKAZI
+        </div>
+        <h1 class="max-w-3xl text-5xl font-black leading-[1.06] tracking-tight sm:text-6xl xl:text-7xl">G‘oyangni <span class="gradient-text">bilim</span> bilan haqiqatga aylantir.</h1>
+        <p class="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">Dasturlash, robototexnika, ingliz tili va dizaynni o‘rgan. Darslarda sinab ko‘r, loyiha yarat va yangi imkoniyatlarga yo‘l och.</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <button onclick="openModal()" class="rounded-2xl bg-orange-500 px-7 py-4 font-extrabold shadow-lg shadow-orange-500/20 transition hover:bg-orange-400">Bepul sinov darsiga yozilish <span class="ml-2">↗</span></button>
+          <a href="#courses" class="rounded-2xl border border-white/20 px-7 py-4 text-center font-bold transition hover:bg-white/10">Yo‘nalishlarni ko‘rish</a>
+        </div>
+        <div class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-300">
+          <span>✓ Amaliy mashg‘ulotlar</span><span>✓ Loyiha asosida o‘rganish</span><span>✓ Mentor ko‘magi</span>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-lg">
+        <div class="absolute inset-8 rounded-full bg-orange-500/20 blur-3xl"></div>
+        <div class="soft-shadow relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#29314d] to-[#171d32] p-6 sm:p-8">
+          <div class="flex items-start justify-between">
+            <div><p class="text-xs font-extrabold tracking-[.2em] text-slate-400">LEARN • BUILD • GROW</p><h2 class="mt-3 text-3xl font-black">SPACE FOR<br><span class="text-orange-400">YOUR IDEAS</span></h2></div>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-orange-500 text-2xl">✦</span>
+          </div>
+          <div class="mt-9 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/10 p-4"><span class="text-3xl">💻</span><h3 class="mt-3 font-extrabold">Coding</h3><p class="mt-1 text-xs text-slate-400">Sayt va dasturlar</p></div>
+            <div class="rounded-2xl bg-white/10 p-4"><span class="text-3xl">🤖</span><h3 class="mt-3 font-extrabold">Robotics</h3><p class="mt-1 text-xs text-slate-400">Robot va texnika</p></div>
+            <div class="rounded-2xl bg-white/10 p-4"><span class="text-3xl">🌐</span><h3 class="mt-3 font-extrabold">English</h3><p class="mt-1 text-xs text-slate-400">Til va muloqot</p></div>
+            <div class="rounded-2xl bg-white/10 p-4"><span class="text-3xl">🎨</span><h3 class="mt-3 font-extrabold">Design</h3><p class="mt-1 text-xs text-slate-400">Vizual ijod</p></div>
+          </div>
+          <div class="mt-7 flex items-center justify-between border-t border-white/10 pt-5 text-xs font-bold text-slate-400"><span>YOUR NEXT CHAPTER STARTS HERE</span><span class="text-orange-400">M/S</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div><p class="text-xs font-black tracking-[.2em] text-orange-500">O‘QUV YO‘NALISHLARI</p><h2 class="mt-3 text-4xl font-black sm:text-5xl">O‘zingga mos <span class="gradient-text">yo‘nalishni tanla</span></h2></div>
+        <p class="max-w-md leading-7 text-slate-500">Har bir yo‘nalish nazariya va amaliy mashqlarni birlashtiradi. Batafsil ma’lumot olish uchun kursni tanla.</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="lift rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-3xl">💻</div>
+          <p class="mt-5 text-xs font-extrabold tracking-wider text-blue-600">TECHNOLOGY</p><h3 class="mt-2 text-xl font-black">Dasturlash</h3>
+          <p class="mt-3 min-h-[72px] text-sm leading-6 text-slate-500">HTML, CSS va JavaScript yordamida veb-sahifalar va interaktiv loyihalar yaratish.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600"><li>✓ Web asoslari</li><li>✓ Interaktiv sahifalar</li><li>✓ Portfolio loyihasi</li></ul>
+          <button onclick="openModal('Dasturlash')" class="mt-6 w-full rounded-xl bg-blue-50 px-4 py-3 text-sm font-extrabold text-blue-700 hover:bg-blue-100">Kurs haqida so‘rash ↗</button>
+        </article>
+        <article class="lift rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-orange-50 text-3xl">🤖</div>
+          <p class="mt-5 text-xs font-extrabold tracking-wider text-orange-600">ENGINEERING</p><h3 class="mt-2 text-xl font-black">Robototexnika</h3>
+          <p class="mt-3 min-h-[72px] text-sm leading-6 text-slate-500">Konstruktorlar, sensorlar va dasturlash orqali aqlli qurilmalar bilan ishlash.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600"><li>✓ Muhandislik asoslari</li><li>✓ Sensorlar bilan tajriba</li><li>✓ Robot loyihasi</li></ul>
+          <button onclick="openModal('Robototexnika')" class="mt-6 w-full rounded-xl bg-orange-50 px-4 py-3 text-sm font-extrabold text-orange-700 hover:bg-orange-100">Kurs haqida so‘rash ↗</button>
+        </article>
+        <article class="lift rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-3xl">🌍</div>
+          <p class="mt-5 text-xs font-extrabold tracking-wider text-green-600">LANGUAGE</p><h3 class="mt-2 text-xl font-black">Ingliz tili</h3>
+          <p class="mt-3 min-h-[72px] text-sm leading-6 text-slate-500">Tinglash, gapirish, o‘qish va yozish ko‘nikmalarini mashqlar orqali rivojlantirish.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600"><li>✓ Speaking mashqlari</li><li>✓ Lug‘at va grammatika</li><li>✓ Kundalik muloqot</li></ul>
+          <button onclick="openModal('Ingliz tili')" class="mt-6 w-full rounded-xl bg-green-50 px-4 py-3 text-sm font-extrabold text-green-700 hover:bg-green-100">Kurs haqida so‘rash ↗</button>
+        </article>
+        <article class="lift rounded-3xl border border-slate-from pathlib import Path
+p=Path("/mnt/data/Pasted text.txt")
+s=p.read_text(encoding="utf-8")
+print(len(s), s[:500], s[-500:])
+from pathlib import Path
+import json, zipfile, textwrap
+
+root = Path("/mnt/data/mars_space_full")
+(root / "public").mkdir(parents=True, exist_ok=True)
+
+package = {
+  "name": "mars-space-learning-center",
+  "version": "1.0.0",
+  "private": True,
+  "description": "MARS SPACE learning center website with admin panel and SQLite backend",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}
+(root / "package.json").write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+
+(root / ".env.example").write_text("""PORT=3000
+SESSION_SECRET=change-this-to-a-long-random-secret
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=ChangeMe123!
+# Telegram is optional. Keep bot token private; never put it in frontend code.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+""", encoding="utf-8")
+
+server = r'''require("dotenv").config();
+const express = require("express");
+const session = require("express-session");
+const bcrypt = require("bcryptjs");
+const Database = require("better-sqlite3");
+const path = require("path");
+
+const app = express();
+const PORT = Number(process.env.PORT || 3000);
+const db = new Database(path.join(__dirname, "mars-space.sqlite"));
+db.pragma("journal_mode = WAL");
+
+db.exec(`
+CREATE TABLE IF NOT EXISTS admins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS courses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  duration TEXT DEFAULT '',
+  price TEXT DEFAULT '',
+  active INTEGER DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS applications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  course TEXT NOT NULL,
+  message TEXT DEFAULT '',
+  status TEXT DEFAULT 'Yangi',
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS students (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  course TEXT DEFAULT '',
+  payment_status TEXT DEFAULT 'Kutilmoqda',
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS attendance (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id INTEGER NOT NULL,
+  lesson_date TEXT NOT NULL,
+  status TEXT NOT NULL,
+  note TEXT DEFAULT '',
+  FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+`);
+
+const adminName = process.env.ADMIN_USERNAME || "admin";
+const adminPassword = process.env.ADMIN_PASSWORD || "ChangeMe123!";
+const adminExists = db.prepare("SELECT id FROM admins WHERE username=?").get(adminName);
+if (!adminExists) {
+  db.prepare("INSERT INTO admins(username,password_hash) VALUES(?,?)")
+    .run(adminName, bcrypt.hashSync(adminPassword, 12));
+}
+
+const courseCount = db.prepare("SELECT COUNT(*) AS n FROM courses").get().n;
+if (!courseCount) {
+  const insert = db.prepare("INSERT INTO courses(title,description,duration,price) VALUES(?,?,?,?)");
+  [
+    ["Dasturlash", "HTML, CSS, JavaScript va zamonaviy dasturlash asoslari.", "6 oy", "Kelishiladi"],
+    ["Robototexnika", "Elektronika, konstruktorlar va aqlli qurilmalar.", "4 oy", "Kelishiladi"],
+    ["Ingliz tili", "So‘zlashuv, grammatika va amaliy mashg‘ulotlar.", "6 oy", "Kelishiladi"],
+    ["Grafik dizayn", "Dizayn asoslari va kreativ loyihalar.", "4 oy", "Kelishiladi"]
+  ].forEach(c => insert.run(...c));
+}
+
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(session({
+  name: "mars.sid",
+  secret: process.env.SESSION_SECRET || "local-development-secret-change-me",
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: "lax", secure: false, maxAge: 8 * 60 * 60 * 1000 }
+}));
+app.use(express.static(path.join(__dirname, "public")));
+
+function requireAdmin(req, res, next) {
+  if (!req.session.adminId) return res.status(401).json({ error: "Avval admin sifatida tizimga kiring." });
+  next();
+}
+function clean(value, max=500) {
+  return String(value ?? "").trim().slice(0, max);
+}
+async function sendTelegram(text) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text })
+    });
+  } catch (e) { console.error("Telegram xabari yuborilmadi:", e.message); }
+}
+
+app.get("/api/courses", (req, res) => {
+  res.json(db.prepare("SELECT id,title,description,duration,price FROM courses WHERE active=1 ORDER BY id DESC").all());
+});
+
+app.post("/api/applications", async (req, res) => {
+  const name = clean(req.body.name, 100);
+  const phone = clean(req.body.phone, 40);
+  const course = clean(req.body.course, 100);
+  const message = clean(req.body.message, 1000);
+  if (name.length < 2 || phone.length < 7 || !course) {
+    return res.status(400).json({ error: "Ism, telefon va kursni to‘g‘ri kiriting." });
+  }
+  const result = db.prepare(
+    "INSERT INTO applications(name,phone,course,message) VALUES(?,?,?,?)"
+  ).run(name, phone, course, message);
+  sendTelegram(`📩 Yangi ariza #${result.lastInsertRowid}\nIsm: ${name}\nTelefon: ${phone}\nKurs: ${course}\nXabar: ${message || "—"}`);
+  res.status(201).json({ ok: true, message: "Arizangiz qabul qilindi! Tez orada siz bilan bog‘lanamiz." });
+});
+
+app.post("/api/admin/login", (req, res) => {
+  const username = clean(req.body.username, 80);
+  const password = String(req.body.password || "");
+  const admin = db.prepare("SELECT * FROM admins WHERE username=?").get(username);
+  if (!admin || !bcrypt.compareSync(password, admin.password_hash)) {
+    return res.status(401).json({ error: "Login yoki parol noto‘g‘ri." });
+  }
+  req.session.adminId = admin.id;
+  req.session.username = admin.username;
+  res.json({ ok: true, username: admin.username });
+});
+app.post("/api/admin/logout", requireAdmin, (req, res) => {
+  req.session.destroy(() => res.json({ ok: true }));
+});
+app.get("/api/admin/me", (req, res) => {
+  res.json({ loggedIn: !!req.session.adminId, username: req.session.username || "" });
+});
+
+app.get("/api/admin/stats", requireAdmin, (req, res) => {
+  res.json({
+    applications: db.prepare("SELECT COUNT(*) n FROM applications").get().n,
+    newApplications: db.prepare("SELECT COUNT(*) n FROM applications WHERE status='Yangi'").get().n,
+    students: db.prepare("SELECT COUNT(*) n FROM students").get().n,
+    courses: db.prepare("SELECT COUNT(*) n FROM courses WHERE active=1").get().n
+  });
+});
+app.get("/api/admin/applications", requireAdmin, (req, res) => {
+  res.json(db.prepare("SELECT * FROM applications ORDER BY id DESC").all());
+});
+app.patch("/api/admin/applications/:id", requireAdmin, (req, res) => {
+  const id = Number(req.params.id);
+  const status = clean(req.body.status, 30);
+  if (!["Yangi", "Bog‘lanildi", "Qabul qilindi", "Rad etildi"].includes(status))
+    return res.status(400).json({ error: "Noto‘g‘ri status." });
+  const result = db.prepare("UPDATE applications SET status=? WHERE id=?").run(status, id);
+  if (!result.changes) return res.status(404).json({ error: "Ariza topilmadi." });
+  res.json({ ok: true });
+});
+app.delete("/api/admin/applications/:id", requireAdmin, (req, res) => {
+  db.prepare("DELETE FROM applications WHERE id=?").run(Number(req.params.id));
+  res.json({ ok: true });
+});
+app.post("/api/admin/applications/:id/convert", requireAdmin, (req, res) => {
+  const a = db.prepare("SELECT * FROM applications WHERE id=?").get(Number(req.params.id));
+  if (!a) return res.status(404).json({ error: "Ariza topilmadi." });
+  const r = db.prepare("INSERT INTO students(name,phone,course) VALUES(?,?,?)").run(a.name,a.phone,a.course);
+  db.prepare("UPDATE applications SET status='Qabul qilindi' WHERE id=?").run(a.id);
+  res.json({ ok: true, studentId: r.lastInsertRowid });
+});
+
+app.get("/api/admin/students", requireAdmin, (req, res) => {
+  res.json(db.prepare("SELECT * FROM students ORDER BY id DESC").all());
+});
+app.post("/api/admin/students", requireAdmin, (req, res) => {
+  const name=clean(req.body.name,100), phone=clean(req.body.phone,40), course=clean(req.body.course,100);
+  if (name.length<2 || phone.length<7) return res.status(400).json({error:"Ism va telefonni to‘g‘ri kiriting."});
+  const r=db.prepare("INSERT INTO students(name,phone,course) VALUES(?,?,?)").run(name,phone,course);
+  res.status(201).json({id:r.lastInsertRowid});
+});
+app.patch("/api/admin/students/:id", requireAdmin, (req,res) => {
+  const payment=clean(req.body.payment_status,30);
+  if (!["To‘langan","Kutilmoqda","Qisman"].includes(payment)) return res.status(400).json({error:"To‘lov holati noto‘g‘ri."});
+  db.prepare("UPDATE students SET payment_status=? WHERE id=?").run(payment,Number(req.params.id));
+  res.json({ok:true});
+});
+app.delete("/api/admin/students/:id", requireAdmin, (req,res) => {
+  db.prepare("DELETE FROM attendance WHERE student_id=?").run(Number(req.params.id));
+  db.prepare("DELETE FROM students WHERE id=?").run(Number(req.params.id));
+  res.json({ok:true});
+});
+
+app.get("/api/admin/courses", requireAdmin, (req,res) => {
+  res.json(db.prepare("SELECT * FROM courses ORDER BY id DESC").all());
+});
+app.post("/api/admin/courses", requireAdmin, (req,res) => {
+  const title=clean(req.body.title,100), description=clean(req.body.description,500),
+        duration=clean(req.body.duration,60), price=clean(req.body.price,60);
+  if (!title) return res.status(400).json({error:"Kurs nomini kiriting."});
+  const r=db.prepare("INSERT INTO courses(title,description,duration,price) VALUES(?,?,?,?)")
+    .run(title,description,duration,price);
+  res.status(201).json({id:r.lastInsertRowid});
+});
+app.delete("/api/admin/courses/:id", requireAdmin, (req,res) => {
+  db.prepare("UPDATE courses SET active=0 WHERE id=?").run(Number(req.params.id));
+  res.json({ok:true});
+});
+
+app.get("/api/admin/attendance", requireAdmin, (req,res) => {
+  res.json(db.prepare(`SELECT a.*,s.name AS student_name,s.course FROM attendance a
+    JOIN students s ON s.id=a.student_id ORDER BY a.lesson_date DESC,a.id DESC LIMIT 300`).all());
+});
+app.post("/api/admin/attendance", requireAdmin, (req,res) => {
+  const studentId=Number(req.body.student_id), date=clean(req.body.lesson_date,10), status=clean(req.body.status,20), note=clean(req.body.note,300);
+  if (!studentId || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !["Keldi","Kelmadi","Kechikdi"].includes(status))
+    return res.status(400).json({error:"Davomat ma’lumotlarini tekshiring."});
+  const r=db.prepare("INSERT INTO attendance(student_id,lesson_date,status,note) VALUES(?,?,?,?)").run(studentId,date,status,note);
+  res.status(201).json({id:r.lastInsertRowid});
+});
+
+app.get("/admin", (req,res) => res.sendFile(path.join(__dirname,"public","admin.html")));
+app.get("*", (req,res) => res.sendFile(path.join(__dirname,"public","index.html")));
+
+app.listen(PORT, () => console.log(`MARS SPACE server: http://localhost:${PORT}`));
+'''
+(root / "server.js").write_text(server, encoding="utf-8")
+
+index_html = r'''<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARS SPACE — Kelajak shu yerdan boshlanadi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link
